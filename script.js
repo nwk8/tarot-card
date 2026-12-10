@@ -1,689 +1,390 @@
-const tarotDeck = [
-  {
-    "name": "The Fool",
-    "symbol": "🦋",
-    "number": "0",
-    "upright": "A new beginning, openness, spontaneity and the courage to take a first step.",
-    "reversed": "Pause before leaping; uncertainty may be asking for more care."
-  },
-  {
-    "name": "The Magician",
-    "symbol": "🪄",
-    "number": "1",
-    "upright": "You have useful tools, skills and agency. Focus your energy and make something happen.",
-    "reversed": "Scattered energy, self-doubt or a situation that is not as it appears."
-  },
-  {
-    "name": "The High Priestess",
-    "symbol": "🌙",
-    "number": "2",
-    "upright": "Listen inward. Some answers need quiet, patience and trust in your intuition.",
-    "reversed": "Ignoring your inner voice, hidden information or emotional disconnection."
-  },
-  {
-    "name": "The Empress",
-    "symbol": "🌿",
-    "number": "3",
-    "upright": "Nurture what matters. Creativity, care, abundance and receiving support are highlighted.",
-    "reversed": "Overgiving, neglecting yourself or trying to force growth."
-  },
-  {
-    "name": "The Emperor",
-    "symbol": "👑",
-    "number": "4",
-    "upright": "Structure, boundaries and steady leadership can create security.",
-    "reversed": "Rigidity, control struggles or a need to rethink the rules."
-  },
-  {
-    "name": "The Hierophant",
-    "symbol": "🗝️",
-    "number": "5",
-    "upright": "Tradition, learning, shared values or guidance from a trusted source may help.",
-    "reversed": "Question inherited expectations and choose beliefs that genuinely fit."
-  },
-  {
-    "name": "The Lovers",
-    "symbol": "💞",
-    "number": "6",
-    "upright": "Connection, alignment and a meaningful choice rooted in your values.",
-    "reversed": "Disharmony, mixed priorities or a choice that needs honest attention."
-  },
-  {
-    "name": "The Chariot",
-    "symbol": "🏁",
-    "number": "7",
-    "upright": "Move with intention. Discipline and a clear direction can help you progress.",
-    "reversed": "Feeling pulled in different directions; regain focus before pushing ahead."
-  },
-  {
-    "name": "Strength",
-    "symbol": "🦁",
-    "number": "8",
-    "upright": "Gentleness, patience and quiet courage are more powerful than force.",
-    "reversed": "Self-doubt, frustration or pushing yourself past your limits."
-  },
-  {
-    "name": "The Hermit",
-    "symbol": "🕯️",
-    "number": "9",
-    "upright": "Step back and seek clarity through reflection, solitude or inner guidance.",
-    "reversed": "Isolation, avoidance or staying withdrawn longer than is helpful."
-  },
-  {
-    "name": "Wheel of Fortune",
-    "symbol": "☸️",
-    "number": "X",
-    "upright": "A cycle is turning. Stay flexible and notice opportunities as circumstances shift.",
-    "reversed": "Resistance to change or feeling caught in a repeating pattern."
-  },
-  {
-    "name": "Justice",
-    "symbol": "⚖️",
-    "number": "XI",
-    "upright": "Honesty, accountability and balanced decisions matter now.",
-    "reversed": "Avoiding consequences, unfairness or needing to examine your own part."
-  },
-  {
-    "name": "The Hanged Man",
-    "symbol": "🪢",
-    "number": "XII",
-    "upright": "A pause can offer a new perspective. Let go of the need to force an answer.",
-    "reversed": "Stagnation, martyrdom or refusing to see another point of view."
-  },
-  {
-    "name": "Death",
-    "symbol": "🦋",
-    "number": "XIII",
-    "upright": "An ending makes room for transformation. Release what has completed its chapter.",
-    "reversed": "Clinging to an old chapter or resisting a change already underway."
-  },
-  {
-    "name": "Temperance",
-    "symbol": "🍶",
-    "number": "XIV",
-    "upright": "Healing comes through balance, patience and small adjustments.",
-    "reversed": "Extremes, impatience or difficulty finding a workable middle ground."
-  },
-  {
-    "name": "The Devil",
-    "symbol": "⛓️",
-    "number": "XV",
-    "upright": "Notice attachments, habits or fears that may be limiting your freedom.",
-    "reversed": "A chance to loosen an unhealthy pattern and reclaim your choices."
-  },
-  {
-    "name": "The Tower",
-    "symbol": "⚡",
-    "number": "XVI",
-    "upright": "A truth or disruption can clear away something unstable and make rebuilding possible.",
-    "reversed": "Avoiding a necessary truth or fearing change before it arrives."
-  },
-  {
-    "name": "The Star",
-    "symbol": "⭐",
-    "number": "XVII",
-    "upright": "Renewed hope, inspiration and gentle faith in the future are available.",
-    "reversed": "Discouragement or difficulty believing that healing is possible."
-  },
-  {
-    "name": "The Moon",
-    "symbol": "🌘",
-    "number": "XVIII",
-    "upright": "Move slowly through uncertainty. Dreams and feelings are vivid, but facts matter too.",
-    "reversed": "Confusion may be lifting; check assumptions and seek clarity."
-  },
-  {
-    "name": "The Sun",
-    "symbol": "☀️",
-    "number": "XIX",
-    "upright": "Warmth, confidence, joy and clear understanding are coming into focus.",
-    "reversed": "Low energy, temporary clouds or trouble letting yourself enjoy a good moment."
-  },
-  {
-    "name": "Judgement",
-    "symbol": "📯",
-    "number": "XX",
-    "upright": "A wake-up call invites reflection, forgiveness and a more conscious next chapter.",
-    "reversed": "Harsh self-judgment or postponing a decision you know deserves attention."
-  },
-  {
-    "name": "The World",
-    "symbol": "🌍",
-    "number": "XXI",
-    "upright": "Completion, integration and the satisfaction of reaching an important milestone.",
-    "reversed": "An unfinished loop, delayed closure or a need to recognize your progress."
-  },
-  {
-    "name": "Ace of Wands",
-    "symbol": "🔥",
-    "number": "ACE",
-    "upright": "A spark of inspiration, boldness and the beginning of an exciting idea.",
-    "reversed": "A delayed spark, low motivation or a need to reconnect with what excites you."
-  },
-  {
-    "name": "Two of Wands",
-    "symbol": "🧭",
-    "number": "TWO",
-    "upright": "You are looking ahead and considering which direction to take.",
-    "reversed": "Playing small, uncertainty or planning without committing."
-  },
-  {
-    "name": "Three of Wands",
-    "symbol": "🌅",
-    "number": "THREE",
-    "upright": "Your efforts are beginning to open possibilities; look toward expansion.",
-    "reversed": "Delays, limited vision or needing to adjust expectations."
-  },
-  {
-    "name": "Four of Wands",
-    "symbol": "🏡",
-    "number": "FOUR",
-    "upright": "Celebrate stability, belonging and a moment of shared happiness.",
-    "reversed": "Tension at home, a postponed celebration or feeling unsettled."
-  },
-  {
-    "name": "Five of Wands",
-    "symbol": "⚔️",
-    "number": "FIVE",
-    "upright": "Different opinions or competition can reveal what needs to be addressed.",
-    "reversed": "Conflict avoidance, inner tension or choosing cooperation."
-  },
-  {
-    "name": "Six of Wands",
-    "symbol": "🏆",
-    "number": "SIX",
-    "upright": "Recognition, progress and encouragement are within reach.",
-    "reversed": "Seeking approval, overlooked effort or a quieter kind of success."
-  },
-  {
-    "name": "Seven of Wands",
-    "symbol": "🛡️",
-    "number": "SEVEN",
-    "upright": "Stand by your values while remaining thoughtful about your boundaries.",
-    "reversed": "Feeling overwhelmed, defensive or unsure what is worth protecting."
-  },
-  {
-    "name": "Eight of Wands",
-    "symbol": "💨",
-    "number": "EIGHT",
-    "upright": "Momentum, movement and news can develop quickly.",
-    "reversed": "Delays, crossed signals or rushing before details are clear."
-  },
-  {
-    "name": "Nine of Wands",
-    "symbol": "🧱",
-    "number": "NINE",
-    "upright": "Resilience and experience help you protect what you have built.",
-    "reversed": "Exhaustion, guardedness or carrying too much alone."
-  },
-  {
-    "name": "Ten of Wands",
-    "symbol": "🎒",
-    "number": "TEN",
-    "upright": "A heavy workload or responsibility needs to be shared or simplified.",
-    "reversed": "Burnout, refusing help or realizing a burden can be put down."
-  },
-  {
-    "name": "Page of Wands",
-    "symbol": "🦎",
-    "number": "PAGE",
-    "upright": "Curiosity, creative exploration and a playful new possibility.",
-    "reversed": "Restlessness, scattered plans or enthusiasm without follow-through."
-  },
-  {
-    "name": "Knight of Wands",
-    "symbol": "🐎",
-    "number": "KNIGHT",
-    "upright": "Passion and initiative encourage you to pursue what matters.",
-    "reversed": "Impulsiveness, inconsistency or acting before considering the impact."
-  },
-  {
-    "name": "Queen of Wands",
-    "symbol": "🌻",
-    "number": "QUEEN",
-    "upright": "Confidence, warmth and creative independence draw others toward you.",
-    "reversed": "Self-comparison, insecurity or giving away your energy."
-  },
-  {
-    "name": "King of Wands",
-    "symbol": "🦁",
-    "number": "KING",
-    "upright": "Vision and mature leadership help turn inspiration into action.",
-    "reversed": "Domineering energy, impatience or ambition without a grounded plan."
-  },
-  {
-    "name": "Ace of Cups",
-    "symbol": "💧",
-    "number": "ACE",
-    "upright": "An emotional opening, compassion or a fresh chance to connect.",
-    "reversed": "Emotional reserve, blocked feelings or a need for self-compassion."
-  },
-  {
-    "name": "Two of Cups",
-    "symbol": "🥂",
-    "number": "TWO",
-    "upright": "Mutual respect, partnership and an honest meeting of hearts.",
-    "reversed": "Imbalance, disconnection or a conversation that needs care."
-  },
-  {
-    "name": "Three of Cups",
-    "symbol": "🍒",
-    "number": "THREE",
-    "upright": "Friendship, community and joyful support deserve to be celebrated.",
-    "reversed": "Social strain, gossip or feeling outside the circle."
-  },
-  {
-    "name": "Four of Cups",
-    "symbol": "☁️",
-    "number": "FOUR",
-    "upright": "Pause and notice whether you are overlooking an available opportunity.",
-    "reversed": "Disengagement may be easing; become open to a new perspective."
-  },
-  {
-    "name": "Five of Cups",
-    "symbol": "🌧️",
-    "number": "FIVE",
-    "upright": "Grief or disappointment deserves acknowledgment, but it is not the whole story.",
-    "reversed": "Acceptance, emotional recovery and noticing what remains."
-  },
-  {
-    "name": "Six of Cups",
-    "symbol": "🌼",
-    "number": "SIX",
-    "upright": "Nostalgia, kindness and memories can offer comfort or perspective.",
-    "reversed": "Living in the past, idealizing a memory or needing to grow beyond it."
-  },
-  {
-    "name": "Seven of Cups",
-    "symbol": "🪞",
-    "number": "SEVEN",
-    "upright": "Many possibilities are present; separate genuine desire from fantasy.",
-    "reversed": "Confusion is clearing; choose based on what is real and sustainable."
-  },
-  {
-    "name": "Eight of Cups",
-    "symbol": "🚶",
-    "number": "EIGHT",
-    "upright": "Leaving an unfulfilling pattern can be an act of self-respect.",
-    "reversed": "Fear of moving on or returning to something without resolving it."
-  },
-  {
-    "name": "Nine of Cups",
-    "symbol": "🍇",
-    "number": "NINE",
-    "upright": "Contentment, gratitude and emotional satisfaction are highlighted.",
-    "reversed": "Overindulgence, an unfulfilled wish or relying on outside validation."
-  },
-  {
-    "name": "Ten of Cups",
-    "symbol": "🌈",
-    "number": "TEN",
-    "upright": "Emotional security, shared joy and a sense of belonging are possible.",
-    "reversed": "Tension in a group or redefining what happiness means to you."
-  },
-  {
-    "name": "Page of Cups",
-    "symbol": "🐚",
-    "number": "PAGE",
-    "upright": "A tender message, creative feeling or emotional curiosity may emerge.",
-    "reversed": "Emotional immaturity, shyness or difficulty expressing what you feel."
-  },
-  {
-    "name": "Knight of Cups",
-    "symbol": "🕊️",
-    "number": "KNIGHT",
-    "upright": "Romance, an invitation or following your heart with sincerity.",
-    "reversed": "Mixed signals, idealization or promises that lack consistency."
-  },
-  {
-    "name": "Queen of Cups",
-    "symbol": "🧜",
-    "number": "QUEEN",
-    "upright": "Compassion, emotional wisdom and intuitive understanding are strengths.",
-    "reversed": "Emotional overwhelm, blurred boundaries or absorbing others' feelings."
-  },
-  {
-    "name": "King of Cups",
-    "symbol": "🐬",
-    "number": "KING",
-    "upright": "Emotional steadiness, kindness and thoughtful communication guide you.",
-    "reversed": "Suppressed feelings, moodiness or avoiding an honest conversation."
-  },
-  {
-    "name": "Ace of Swords",
-    "symbol": "🗡️",
-    "number": "ACE",
-    "upright": "A clear insight, honest conversation or decisive new way of thinking.",
-    "reversed": "Confusion, miscommunication or a truth that needs more examination."
-  },
-  {
-    "name": "Two of Swords",
-    "symbol": "⚔️",
-    "number": "TWO",
-    "upright": "A decision is waiting; make room for facts and your own needs.",
-    "reversed": "Indecision is becoming harder to maintain; face what you have avoided."
-  },
-  {
-    "name": "Three of Swords",
-    "symbol": "💔",
-    "number": "THREE",
-    "upright": "Heartache deserves tenderness, honesty and time to process.",
-    "reversed": "Gradual healing, forgiveness or beginning to release old pain."
-  },
-  {
-    "name": "Four of Swords",
-    "symbol": "🛏️",
-    "number": "FOUR",
-    "upright": "Rest and mental space are essential; give yourself permission to pause.",
-    "reversed": "Restlessness, returning energy or difficulty truly switching off."
-  },
-  {
-    "name": "Five of Swords",
-    "symbol": "🦊",
-    "number": "FIVE",
-    "upright": "Consider whether being right is worth the cost of the conflict.",
-    "reversed": "Making amends, stepping away from a fight or releasing resentment."
-  },
-  {
-    "name": "Six of Swords",
-    "symbol": "⛵",
-    "number": "SIX",
-    "upright": "A gradual transition can take you toward calmer waters.",
-    "reversed": "Lingering in the past or finding change emotionally difficult."
-  },
-  {
-    "name": "Seven of Swords",
-    "symbol": "🦝",
-    "number": "SEVEN",
-    "upright": "Be strategic and discerning; consider what is being left unsaid.",
-    "reversed": "Avoidance, secrecy coming to light or a need for greater honesty."
-  },
-  {
-    "name": "Eight of Swords",
-    "symbol": "🕸️",
-    "number": "EIGHT",
-    "upright": "A limiting belief may be making your options seem smaller than they are.",
-    "reversed": "A new sense of agency; question the story that keeps you stuck."
-  },
-  {
-    "name": "Nine of Swords",
-    "symbol": "🌑",
-    "number": "NINE",
-    "upright": "Anxiety can magnify uncertainty; seek grounding and support.",
-    "reversed": "A difficult period may be easing; practice self-forgiveness and rest."
-  },
-  {
-    "name": "Ten of Swords",
-    "symbol": "🌅",
-    "number": "TEN",
-    "upright": "A painful chapter is reaching its limit; recovery can begin after an ending.",
-    "reversed": "Slow recovery, fear of another ending or difficulty releasing the past."
-  },
-  {
-    "name": "Page of Swords",
-    "symbol": "📖",
-    "number": "PAGE",
-    "upright": "Curiosity, observation and a thoughtful question can reveal useful information.",
-    "reversed": "Overthinking, gossip or reacting to incomplete information."
-  },
-  {
-    "name": "Knight of Swords",
-    "symbol": "🌬️",
-    "number": "KNIGHT",
-    "upright": "Direct communication and decisive action can cut through uncertainty.",
-    "reversed": "Hasty words, aggression or moving too quickly without listening."
-  },
-  {
-    "name": "Queen of Swords",
-    "symbol": "🦉",
-    "number": "QUEEN",
-    "upright": "Clear boundaries, discernment and honest thinking serve you well.",
-    "reversed": "Harshness, bitterness or using distance to avoid vulnerability."
-  },
-  {
-    "name": "King of Swords",
-    "symbol": "👁️",
-    "number": "KING",
-    "upright": "Fair judgment, logic and clear communication support a sound decision.",
-    "reversed": "Coldness, inflexibility or using logic to dismiss emotional realities."
-  },
-  {
-    "name": "Ace of Pentacles",
-    "symbol": "🌱",
-    "number": "ACE",
-    "upright": "A practical opportunity can grow through patience and consistent effort.",
-    "reversed": "A missed opening, shaky planning or needing to reassess resources."
-  },
-  {
-    "name": "Two of Pentacles",
-    "symbol": "🪙",
-    "number": "TWO",
-    "upright": "Flexibility helps you balance priorities and adapt to changing demands.",
-    "reversed": "Overcommitment, disorganization or an unsustainable juggling act."
-  },
-  {
-    "name": "Three of Pentacles",
-    "symbol": "🛠️",
-    "number": "THREE",
-    "upright": "Collaboration, practice and craftsmanship create meaningful progress.",
-    "reversed": "Poor coordination, lack of recognition or needing to strengthen fundamentals."
-  },
-  {
-    "name": "Four of Pentacles",
-    "symbol": "🏦",
-    "number": "FOUR",
-    "upright": "Protect your resources while staying open to healthy generosity.",
-    "reversed": "Scarcity fears, possessiveness or holding on too tightly."
-  },
-  {
-    "name": "Five of Pentacles",
-    "symbol": "❄️",
-    "number": "FIVE",
-    "upright": "A difficult patch calls for practical support and remembering you are not alone.",
-    "reversed": "Support may be available; begin rebuilding security one step at a time."
-  },
-  {
-    "name": "Six of Pentacles",
-    "symbol": "🤲",
-    "number": "SIX",
-    "upright": "Generosity, reciprocity and fair exchange are central themes.",
-    "reversed": "Unequal giving, strings attached or difficulty receiving help."
-  },
-  {
-    "name": "Seven of Pentacles",
-    "symbol": "🌳",
-    "number": "SEVEN",
-    "upright": "Progress takes time; review what is growing and keep tending it.",
-    "reversed": "Impatience, frustration with slow results or investing in the wrong thing."
-  },
-  {
-    "name": "Eight of Pentacles",
-    "symbol": "🧵",
-    "number": "EIGHT",
-    "upright": "Skill develops through repetition, focus and care for the details.",
-    "reversed": "Perfectionism, boredom or effort without a clear learning goal."
-  },
-  {
-    "name": "Nine of Pentacles",
-    "symbol": "🦚",
-    "number": "NINE",
-    "upright": "Independence, comfort and earned confidence deserve recognition.",
-    "reversed": "Overreliance on appearances or difficulty enjoying what you have."
-  },
-  {
-    "name": "Ten of Pentacles",
-    "symbol": "🏛️",
-    "number": "TEN",
-    "upright": "Long-term security, family foundations and lasting achievements are highlighted.",
-    "reversed": "Family or financial tension, or redefining what legacy means."
-  },
-  {
-    "name": "Page of Pentacles",
-    "symbol": "📚",
-    "number": "PAGE",
-    "upright": "A grounded new goal invites study, planning and steady curiosity.",
-    "reversed": "Lack of follow-through or needing a more realistic first step."
-  },
-  {
-    "name": "Knight of Pentacles",
-    "symbol": "🐢",
-    "number": "KNIGHT",
-    "upright": "Reliability and patient effort will take you farther than rushing.",
-    "reversed": "Stubbornness, stagnation or working hard without adapting."
-  },
-  {
-    "name": "Queen of Pentacles",
-    "symbol": "🪴",
-    "number": "QUEEN",
-    "upright": "Practical care, resourcefulness and a welcoming sense of stability help you flourish.",
-    "reversed": "Neglecting your needs, overfunctioning or losing touch with your own priorities."
-  },
-  {
-    "name": "King of Pentacles",
-    "symbol": "🏔️",
-    "number": "KING",
-    "upright": "Responsible stewardship, patience and sound planning build lasting security.",
-    "reversed": "Materialism, rigidity or measuring worth only through achievement."
-  }
+
+const major = [
+["The Fool","🦋","New beginnings, freedom and taking a leap of faith.","Hesitation, recklessness and fear of the unknown."],
+["The Magician","🪄","Manifestation, personal power and taking action.","Manipulation, scattered energy and untapped potential."],
+["The High Priestess","🌙","Intuition, secrets and inner wisdom.","Ignoring intuition or hidden information."],
+["The Empress","🌿","Abundance, nurturing, creativity and growth.","Neglecting yourself or overgiving."],
+["The Emperor","👑","Structure, stability and leadership.","Control, rigidity and power struggles."],
+["The Hierophant","🗝️","Tradition, spiritual guidance and shared values.","Questioning traditions or resisting expectations."],
+["The Lovers","💞","Connection, alignment and meaningful choices.","Disharmony, imbalance and conflicting priorities."],
+["The Chariot","🏁","Determination, movement and victory.","Lack of direction or feeling stuck."],
+["Strength","🦁","Courage, patience and emotional resilience.","Self-doubt and insecurity."],
+["The Hermit","🕯️","Reflection, solitude and inner searching.","Isolation or avoiding necessary conversations."],
+["Wheel of Fortune","☸️","Change, destiny and turning points.","Delays or resistance to change."],
+["Justice","⚖️","Truth, accountability and fairness.","Unfairness or avoiding responsibility."],
+["The Hanged Man","🪢","A pause, surrender and a new perspective.","Stagnation and resistance."],
+["Death","🦋","Transformation, endings and new beginnings.","Fear of change and holding on."],
+["Temperance","🍶","Balance, healing and patience.","Imbalance and impatience."],
+["The Devil","⛓️","Attachment, temptation and unhealthy patterns.","Breaking free from limitations."],
+["The Tower","⚡","Sudden change, revelations and disruption.","Avoiding change or fearing upheaval."],
+["The Star","⭐","Hope, healing and renewed faith.","Discouragement and disconnection."],
+["The Moon","🌘","Uncertainty, dreams and hidden emotions.","Confusion clearing and truth emerging."],
+["The Sun","☀️","Happiness, clarity and success.","Temporary setbacks or low confidence."],
+["Judgement","📯","Awakening, reflection and second chances.","Self-doubt and avoiding a decision."],
+["The World","🌍","Completion, fulfillment and achievement.","Unfinished business and delayed closure."]
 ];
 
-const positions = {
-  1: ["Your message"],
-  3: ["Past", "Present", "Future"],
-  5: ["The situation", "The challenge", "What supports you", "What to release", "A possible direction"],
-  10: ["Present situation", "The challenge", "The conscious focus", "The underlying influence", "The recent past", "The near future", "Your approach", "Outside influences", "Hopes & fears", "A possible outcome"]
+const suits = {
+Wands: ["🔥","inspiration, passion and action","creative blocks or scattered energy"],
+Cups: ["💧","emotions, love and relationships","emotional confusion or blocked feelings"],
+Swords: ["🗡️","thoughts, communication and conflict","overthinking or miscommunication"],
+Pentacles: ["🌱","money, stability and practical matters","insecurity or practical delays"]
 };
 
-const topicNames = {
-  general: "General energy",
-  love: "Love & relationships",
-  "no-contact": "No contact & communication",
-  career: "Career & purpose",
-  personal: "Personal growth"
+const ranks = ["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+
+const uprightRank = [
+"a new beginning and an opportunity",
+"balance and decisions",
+"growth and expansion",
+"stability and celebration",
+"challenges and conflict",
+"recognition and progress",
+"standing your ground",
+"movement and momentum",
+"resilience and persistence",
+"responsibility and completion",
+"curiosity and new ideas",
+"action and determination",
+"confidence and independence",
+"maturity and leadership"
+];
+
+const reversedRank = [
+"delayed beginnings or blocked opportunities",
+"imbalance or indecision",
+"delays and limited progress",
+"instability or tension",
+"conflict or difficulty",
+"lack of recognition",
+"feeling overwhelmed",
+"delays or crossed signals",
+"exhaustion or defensiveness",
+"overburdening yourself",
+"immaturity or scattered plans",
+"impulsiveness or inconsistency",
+"insecurity or overgiving",
+"rigidity or poor judgment"
+];
+
+const deck = major.map((c,i) => ({
+ name:c[0], symbol:c[1], number:roman(i),
+ upright:c[2], reversed:c[3]
+}));
+
+suits && Object.entries(suits).forEach(([suit, data]) => {
+ ranks.forEach((rank,i) => {
+   deck.push({
+     name:`${rank} of ${suit}`,
+     symbol:data[0],
+     number:roman(i),
+     upright:`This card represents ${uprightRank[i]} in the area of ${data[1]}.`,
+     reversed:`This card represents ${reversedRank[i]} in the area of ${data[2]}.`
+   });
+ });
+});
+
+function roman(n) {
+ const nums = ["0","I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI"];
+ return nums[n] || String(n);
+}
+
+const spreads = {
+ general: ["Your current energy","What needs attention","What comes next"],
+ both: [
+  "Your current energy",
+  "Their current energy",
+  "Your feelings",
+  "Their feelings",
+  "What connects you",
+  "What separates you",
+  "What you want",
+  "What they may want",
+  "The next development",
+  "Potential direction"
+ ],
+ next: [
+  "Where you are now",
+  "What is approaching",
+  "An unexpected development",
+  "Communication",
+  "The challenge",
+  "The next significant event",
+  "Potential outcome"
+ ],
+ dates: [
+  "Immediate energy",
+  "First timing window",
+  "Second timing window",
+  "A significant turning point",
+  "Unexpected development",
+  "End of the period",
+  "Guidance"
+ ],
+ love: [
+  "Your relationship energy",
+  "Their relationship energy",
+  "Mutual connection",
+  "The obstacle",
+  "What develops next"
+ ],
+ contact: [
+  "Current communication energy",
+  "What is blocking communication",
+  "What needs to change",
+  "Potential next development",
+  "Advice for you"
+ ],
+ week: [
+  "Day 1–2",
+  "Day 3–4",
+  "Day 5",
+  "Day 6",
+  "Day 7",
+  "Overall weekly energy"
+ ],
+ fortnight: [
+  "Days 1–2",
+  "Days 3–4",
+  "Days 5–6",
+  "Days 7–8",
+  "Days 9–10",
+  "Days 11–12",
+  "Days 13–14",
+  "Overall direction"
+ ]
 };
 
-const drawBtn = document.getElementById("drawBtn");
-const resetBtn = document.getElementById("resetBtn");
-const againBtn = document.getElementById("againBtn");
-const results = document.getElementById("results");
-const cardsContainer = document.getElementById("cards");
-let latestReading = [];
+let currentReading = [];
+let currentType = "general";
+
+const $ = id => document.getElementById(id);
 
 function shuffle(array) {
-  const copy = [...array];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
+ const result = [...array];
+ for(let i=result.length-1;i>0;i--) {
+   const j=Math.floor(Math.random()*(i+1));
+   [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+
+function drawCards(type) {
+ const positions = spreads[type];
+ return shuffle(deck).slice(0,positions.length).map((card,i) => {
+   const reversed = Math.random()<0.5;
+   return {
+     ...card,
+     reversed,
+     meaning: reversed ? card.reversed : card.upright,
+     position: positions[i]
+   };
+ });
+}
+
+function makeCard(card,index) {
+ const article=document.createElement("article");
+ article.className="tarot-card";
+
+ const art=document.createElement("div");
+ art.className=`card-art${card.reversed?" reversed":""}`;
+
+ const number=document.createElement("span");
+ number.className="card-number";
+ number.textContent=card.number;
+
+ const symbol=document.createElement("span");
+ symbol.className="symbol";
+ symbol.textContent=card.symbol;
+
+ const title=document.createElement("span");
+ title.className="card-title";
+ title.textContent=card.name;
+
+ art.append(number,symbol,title);
+
+ const position=document.createElement("p");
+ position.className="position";
+ position.textContent=`${index+1} · ${card.position}`;
+
+ const name=document.createElement("h3");
+ name.textContent=card.name;
+
+ const orientation=document.createElement("p");
+ orientation.className="orientation";
+ orientation.textContent=card.reversed?"Reversed":"Upright";
+
+ const meaning=document.createElement("p");
+ meaning.className="meaning";
+ meaning.textContent=card.meaning;
+
+ article.append(art,position,name,orientation,meaning);
+ return article;
+}
+
+function generateOverview(cards,type) {
+ const upright=cards.filter(c=>!c.reversed).length;
+ const reversed=cards.length-upright;
+
+ let balance = upright>reversed
+  ? "The spread leans toward upright energy, suggesting themes that may be ready to move outward."
+  : reversed>upright
+  ? "The spread leans toward reversed energy, highlighting reflection, inner work or delays."
+  : "The spread balances upright and reversed energies, suggesting both action and reflection.";
+
+ let context = {
+  both:"Compare the two sides of this spread without assuming you can know another person's private thoughts. Pay attention to reciprocity, boundaries and what their observable actions communicate.",
+  next:"The cards describe possible developments and themes, not guaranteed events. Focus on what is within your control and stay open to changing circumstances.",
+  dates:"The cards offer symbolic timing windows rather than exact calendar predictions. Treat these as prompts for reflection, not appointments or promises.",
+  contact:"This spread cannot confirm whether or when someone will contact you. It can help you reflect on communication patterns, your needs and the boundaries that protect you.",
+  love:"Healthy connection involves mutual effort, respect and clear communication. Notice whether the reading reflects the relationship you want to build.",
+  week:"Use this reading as a reflective guide for the week. Daily events remain influenced by your choices and circumstances.",
+  fortnight:"Use the sequence to reflect on changing themes over two weeks rather than expecting each card to predict a fixed event.",
+  general:"Consider how the cards work together and which messages resonate most strongly with your current circumstances."
+ }[type] || "";
+
+ return `${balance} ${context}`;
+}
+
+function generateTiming(cards,type) {
+ const timingCards = ["Wheel of Fortune","Eight of Wands","Knight of Pentacles","The Moon","The Sun","The Chariot","Temperance","The Hanged Man","Death","Judgement"];
+ const found = cards.filter(c=>timingCards.includes(c.name));
+
+ if(type==="dates") {
+   return found.length
+    ? `Timing-related cards in this spread: ${found.map(c=>c.name).join(", ")}. These can symbolize shifts, momentum, patience or turning points. They do not establish exact dates.`
+    : "No particularly timing-associated cards appeared. Consider the spread's sequence as a symbolic progression rather than assigning calendar dates.";
+ }
+
+ return found.length
+  ? `Timing themes include ${found.map(c=>c.name).join(", ")}. These cards can suggest momentum, patience, change or a turning point. No exact date can be reliably established from a tarot draw.`
+  : "The spread emphasizes the themes of its individual cards more than a specific timing signal. Let developments unfold without forcing a deadline.";
 }
 
 function drawReading() {
-  const count = Number(document.getElementById("spread").value);
-  const topic = document.getElementById("topic").value;
-  const intention = document.getElementById("intention").value.trim();
-  const selected = shuffle(tarotDeck).slice(0, count);
+ currentType=$("readingType").value;
+ currentReading=drawCards(currentType);
 
-  latestReading = selected.map((card, index) => {
-    const reversed = Math.random() < 0.5;
-    return {
-      ...card,
-      reversed,
-      meaning: reversed ? card.reversed : card.upright,
-      position: positions[count][index]
-    };
-  });
+ $("cards").replaceChildren();
+ currentReading.forEach((card,i)=>$("cards").append(makeCard(card,i)));
 
-  cardsContainer.innerHTML = "";
-  latestReading.forEach((card, index) => {
-    const article = document.createElement("article");
-    article.className = "tarot-card";
-    const art = document.createElement("div");
-    art.className = `card-art${card.reversed ? " reversed" : ""}`;
-    art.innerHTML = `<span class="card-number">${escapeHtml(card.number)}</span><span class="card-symbol">${escapeHtml(card.symbol)}</span><span class="card-title">${escapeHtml(card.name)}</span>`;
-    const position = document.createElement("p");
-    position.className = "card-position";
-    position.textContent = `${index + 1} · ${card.position}`;
-    const name = document.createElement("h3");
-    name.className = "card-name";
-    name.textContent = card.name;
-    const orientation = document.createElement("p");
-    orientation.className = "orientation";
-    orientation.textContent = card.reversed ? "Reversed" : "Upright";
-    const meaning = document.createElement("p");
-    meaning.className = "card-meaning";
-    meaning.textContent = card.meaning;
-    article.append(art, position, name, orientation, meaning);
-    cardsContainer.appendChild(article);
-  });
+ const question=$("question").value.trim();
+ $("readingQuestion").textContent=question?`Your intention: ${question}`:"Your cards, your reflection.";
 
-  document.getElementById("reading-subtitle").textContent =
-    `${topicNames[topic]}${intention ? ` · “${intention}”` : ""}`;
-  document.getElementById("overall").textContent = buildOverview(latestReading, topic, intention);
-  document.getElementById("copyStatus").textContent = "";
-  results.classList.remove("hidden");
-  results.scrollIntoView({ behavior: "smooth", block: "start" });
+ $("overview").textContent=generateOverview(currentReading,currentType);
+ $("timing").textContent=generateTiming(currentReading,currentType);
+
+ $("results").classList.remove("hidden");
+ $("clarifierArea").classList.remove("hidden");
+ $("clarifierResult").replaceChildren();
+
+ $("clarifierSelect").replaceChildren();
+ currentReading.forEach((card,i)=>{
+   const option=document.createElement("option");
+   option.value=i;
+   option.textContent=card.position+" — "+card.name;
+   $("clarifierSelect").append(option);
+ });
+
+ $("results").scrollIntoView({behavior:"smooth"});
 }
 
-function buildOverview(reading, topic, intention) {
-  const upright = reading.filter(card => !card.reversed).length;
-  const reversed = reading.length - upright;
-  const names = reading.map(card => card.name).join(", ");
-  let focus = {
-    general: "Look at the pattern across the spread rather than treating any one card as the whole story. Notice what feels supportive and what may need your attention.",
-    love: "In relationships, let consistency, mutual care and honest communication matter more than assumptions. These cards can help you reflect on what connection feels healthy to you.",
-    "no-contact": "For a no-contact situation, the cards cannot verify another person's private thoughts or guarantee when they will reach out. Use this spread to consider your own needs, boundaries and what a healthy next step would look like.",
-    career: "For work and purpose, consider which practical step is within your control. Progress often comes from combining a clear direction with steady, realistic effort.",
-    personal: "For personal growth, give yourself room to change. You do not need every answer today; one honest, manageable step can be enough."
-  }[topic];
-  const balance = upright > reversed
-    ? "More cards landed upright, emphasizing outward movement, available resources or themes ready to be explored."
-    : reversed > upright
-      ? "More cards landed reversed, emphasizing inner work, delays or patterns that may benefit from a second look."
-      : "The spread is evenly balanced between upright and reversed cards, suggesting a useful tension between action and reflection.";
-  return `${balance} Across ${names}, consider how the individual messages connect. ${focus}${intention ? ` Your intention was: “${intention}”. Bring the interpretation back to that question, while remembering that you remain the decision-maker.` : ""}`;
+function pullClarifier() {
+ const selected=Number($("clarifierSelect").value);
+ const used=new Set(currentReading.map(c=>c.name));
+ const available=deck.filter(c=>!used.has(c.name));
+ const card=shuffle(available)[0];
+ const reversed=Math.random()<0.5;
+ const meaning=reversed?card.reversed:card.upright;
+
+ const box=document.createElement("div");
+ box.className="history-entry";
+
+ const heading=document.createElement("h3");
+ heading.textContent=`Clarifier for ${currentReading[selected].name}: ${card.name}`;
+
+ const orientation=document.createElement("p");
+ orientation.textContent=reversed?"Reversed":"Upright";
+
+ const text=document.createElement("p");
+ text.textContent=meaning;
+
+ box.append(heading,orientation,text);
+ $("clarifierResult").append(box);
 }
 
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
-  })[char]);
+function readingText() {
+ const question=$("question").value.trim();
+ return [
+  "THE MODERN WITCH — TAROT READING",
+  `Reading: ${currentType}`,
+  question?`Question: ${question}`:"",
+  ...currentReading.map((c,i)=>
+    `${i+1}. ${c.position}: ${c.name} (${c.reversed?"Reversed":"Upright"})\n${c.meaning}`
+  ),
+  `Overview: ${generateOverview(currentReading,currentType)}`,
+  `Timing: ${generateTiming(currentReading,currentType)}`,
+  "Tarot is reflective, not a guaranteed prediction."
+ ].filter(Boolean).join("\n\n");
 }
 
-function resetReading() {
-  results.classList.add("hidden");
-  cardsContainer.innerHTML = "";
-  latestReading = [];
-  document.getElementById("copyStatus").textContent = "";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function saveReading() {
+ if(!currentReading.length)return;
+
+ const history=JSON.parse(localStorage.getItem("tarotHistory")||"[]");
+ history.unshift({
+  date:new Date().toLocaleString(),
+  type:currentType,
+  question:$("question").value.trim(),
+  cards:currentReading
+ });
+
+ localStorage.setItem("tarotHistory",JSON.stringify(history.slice(0,30)));
+ showHistory();
+ alert("Your reading has been saved.");
 }
 
-async function copyReading() {
-  if (!latestReading.length) return;
-  const topic = topicNames[document.getElementById("topic").value];
-  const intention = document.getElementById("intention").value.trim();
-  const lines = [
-    "THE MODERN WITCH — TAROT READING",
-    `Focus: ${topic}`,
-    intention ? `Intention: ${intention}` : "",
-    "",
-    ...latestReading.map((card, i) =>
-      `${i + 1}. ${card.position}: ${card.name} (${card.reversed ? "Reversed" : "Upright"})\n${card.meaning}`
-    ),
-    "",
-    document.getElementById("overall").textContent,
-    "",
-    "Tarot is a reflective tool, not a fixed prediction."
-  ].filter(Boolean);
-  try {
-    await navigator.clipboard.writeText(lines.join("\n\n"));
-    document.getElementById("copyStatus").textContent = "Reading copied to your clipboard.";
-  } catch {
-    document.getElementById("copyStatus").textContent = "Clipboard access is unavailable in this browser.";
-  }
+function showHistory() {
+ const history=JSON.parse(localStorage.getItem("tarotHistory")||"[]");
+ $("historyList").replaceChildren();
+
+ if(!history.length) {
+   $("historyList").textContent="No saved readings yet.";
+ } else {
+   history.forEach(item=>{
+     const entry=document.createElement("div");
+     entry.className="history-entry";
+     const title=document.createElement("strong");
+     title.textContent=item.type+" — "+item.date;
+     const question=document.createElement("p");
+     question.textContent=item.question||"No question entered";
+     const names=document.createElement("p");
+     names.textContent=item.cards.map(c=>c.name+(c.reversed?" (Reversed)":"")).join(" · ");
+     entry.append(title,question,names);
+     $("historyList").append(entry);
+   });
+ }
+ $("history").classList.toggle("hidden");
 }
 
-drawBtn.addEventListener("click", drawReading);
-againBtn.addEventListener("click", drawReading);
-resetBtn.addEventListener("click", resetReading);
-document.getElementById("copyBtn").addEventListener("click", copyReading);
+$("drawButton").addEventListener("click",drawReading);
+$("againButton").addEventListener("click",drawReading);
+$("clarifierButton").addEventListener("click",pullClarifier);
+$("saveButton").addEventListener("click",saveReading);
+$("historyToggle").addEventListener("click",showHistory);
+
+$("copyButton").addEventListener("click",async()=>{
+ try {
+   await navigator.clipboard.writeText(readingText());
+   alert("Reading copied!");
+ } catch {
+   alert("Clipboard access is unavailable in this browser.");
+ }
+});
+
+$("clearHistory").addEventListener("click",()=>{
+ if(confirm("Delete all saved readings?")) {
+   localStorage.removeItem("tarotHistory");
+   $("historyList").textContent="No saved readings yet.";
+ }
+});
