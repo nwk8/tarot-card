@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#211a2b">
+  <title>The Modern Witch — Tarot</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="The Modern Witch home"><span class="brand-mark">✦</span> THE MODERN WITCH</a>
+    <span class="header-note">A little space for magic</span>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <p class="eyebrow">✧ YOUR PERSONAL TAROT SPACE ✧</p>
+      <h1>Make room for <em>magic.</em></h1>
+      <p class="intro-copy">Take a breath. Set an intention. Let the cards offer a fresh perspective.</p>
+    </section>
+
+    <section class="reading-panel">
+      <div class="controls">
+        <div class="field">
+          <label for="spread">CHOOSE YOUR SPREAD</label>
+          <select id="spread">
+            <option value="1">One card · A message</option>
+            <option value="3" selected>Three cards · Past, present, future</option>
+            <option value="5">Five cards · A deeper look</option>
+            <option value="10">Celtic Cross · Full reading</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="topic">READING FOCUS</label>
+          <select id="topic">
+            <option value="general">General energy</option>
+            <option value="love">Love & relationships</option>
+            <option value="no-contact">No contact & communication</option>
+            <option value="career">Career & purpose</option>
+            <option value="personal">Personal growth</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="intention-label" for="intention">YOUR QUESTION OR INTENTION <span>(OPTIONAL)</span></label>
+      <textarea id="intention" rows="2" placeholder="What would you like clarity on?"></textarea>
+
+      <div class="deck-area">
+        <div class="deck-orbit"><div class="deck-stack"><span>✧</span><small>THE<br>TAROT</small></div></div>
+        <p class="deck-caption">78 cards · Upright & reversed</p>
+      </div>
+
+      <div class="actions">
+        <button id="drawBtn" class="primary-button">✦ &nbsp; SHUFFLE & DRAW</button>
+        <button id="resetBtn" class="quiet-button" type="button">Start over</button>
+      </div>
+      <p class="tiny-note">Each reading is randomly drawn without repeating cards.</p>
+    </section>
+
+    <section id="results" class="results hidden" aria-live="polite">
+      <div class="results-heading">
+        <p class="eyebrow">✧ YOUR CARDS HAVE SPOKEN ✧</p>
+        <h2>Your reading</h2>
+        <p id="reading-subtitle" class="muted"></p>
+      </div>
+      <div id="cards" class="cards-grid"></div>
+      <article class="interpretation">
+        <p class="eyebrow">THE STORY OF YOUR SPREAD</p>
+        <h3>A moment to reflect</h3>
+        <p id="overall"></p>
+        <p class="disclaimer">Tarot is a reflective tool, not a fixed prediction. Keep what resonates and use your own judgment.</p>
+      </article>
+      <div class="actions result-actions">
+        <button id="againBtn" class="primary-button">✦ &nbsp; DRAW AGAIN</button>
+        <button id="copyBtn" class="quiet-button">Copy reading</button>
+      </div>
+      <p id="copyStatus" class="tiny-note" role="status"></p>
+    </section>
+  </main>
+
+  <footer><span>✦</span> TRUST YOUR INTUITION <span>✦</span><br><small>An independent tarot journaling app. Not affiliated with the Modern Witch Tarot publisher or artist.</small></footer>
+  <script src="script.js"></script>
+</body>
+</html>
