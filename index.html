@@ -3,92 +3,108 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Modern Witch | Tarot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171321">
+  <title>The Tarot Room | Personal Tarot Readings</title>
+  <meta name="description" content="Detailed tarot readings, relationship readings, no-contact readings and personal card interpretations.">
   <link rel="stylesheet" href="main.css">
 </head>
 <body>
-  <header>
-    <a href="#" class="brand">✧ THE MODERN WITCH ✧</a>
-    <button id="historyToggle" class="text-button">Reading history</button>
-  </header>
+  <div class="app">
+    <header class="hero">
+      <p class="eyebrow">✧ YOUR PERSONAL TAROT JOURNAL ✧</p>
+      <h1>The Tarot Room</h1>
+      <p>Ask your question. Draw your cards. Discover the story.</p>
+    </header>
 
-  <main>
-    <section class="hero">
-      <p class="eyebrow">YOUR PERSONAL TAROT SPACE</p>
-      <h1>Make room for <em>magic.</em></h1>
-      <p>Set your intention. Shuffle your deck. Discover what the cards reveal.</p>
-    </section>
+    <main>
+      <section class="panel controls">
+        <p class="eyebrow">BEGIN YOUR READING</p>
+        <h2>What would you like to know?</h2>
 
-    <section class="reading-box">
-      <label for="readingType">CHOOSE YOUR READING</label>
-      <select id="readingType">
-        <option value="general">General Reading</option>
-        <option value="both">Both Energies</option>
-        <option value="next">What's Next?</option>
-        <option value="dates">Significant Dates</option>
-        <option value="love">Love & Relationships</option>
-        <option value="contact">No Contact & Communication</option>
-        <option value="week">Next 7 Days</option>
-        <option value="fortnight">Next 14 Days</option>
-      </select>
+        <label for="question">Your question</label>
+        <textarea id="question" rows="3"
+          placeholder="Will she contact me? What is happening in this connection? What is coming next?"></textarea>
 
-      <label for="question">YOUR QUESTION / INTENTION</label>
-      <textarea id="question" placeholder="What would you like clarity on?"></textarea>
+        <label for="readingType">Choose your reading</label>
+        <select id="readingType">
+          <option value="question">Answer My Question</option>
+          <option value="general">General Reading</option>
+          <option value="no-contact">No Contact & Communication</option>
+          <option value="both-energies">Both Energies</option>
+          <option value="love">Love & Relationships</option>
+          <option value="next">What's Happening Now & What's Coming</option>
+          <option value="timing">Timing & Significant Dates</option>
+          <option value="week">Next 7 Days</option>
+          <option value="fortnight">Next 14 Days</option>
+        </select>
 
-      <div class="deck">
-        <div class="deck-card">✧</div>
-        <p>78 cards · Upright & reversed</p>
-      </div>
+        <label for="cardCount">Number of cards</label>
+        <select id="cardCount">
+          <option value="3">3 cards</option>
+          <option value="5">5 cards</option>
+          <option value="7" selected>7 cards</option>
+          <option value="10">10 cards</option>
+        </select>
 
-      <button id="drawButton" class="primary">✦ SHUFFLE & DRAW</button>
-    </section>
+        <button class="primary" id="drawButton">✧ Draw My Reading ✧</button>
+        <button class="secondary" id="shuffleButton">Shuffle Deck</button>
+      </section>
 
-    <section id="results" class="hidden">
-      <div class="section-heading">
-        <p class="eyebrow">YOUR CARDS HAVE SPOKEN</p>
-        <h2>Your Reading</h2>
-        <p id="readingQuestion"></p>
-      </div>
+      <section id="readingResults" class="results hidden">
+        <header class="reading-heading">
+          <p class="eyebrow">✧ YOUR CARDS ✧</p>
+          <h2 id="readingTitle">Your Reading</h2>
+          <p id="questionEcho"></p>
+        </header>
 
-      <div id="cards" class="cards"></div>
+        <div id="cardsContainer" class="cards-grid"></div>
 
-      <div class="interpretation">
-        <p class="eyebrow">THE BIGGER PICTURE</p>
-        <h3>What this reading suggests</h3>
-        <p id="overview"></p>
-      </div>
+        <section class="panel">
+          <p class="eyebrow">THE COMPLETE READING</p>
+          <h2>Your Interpretation</h2>
+          <div id="directAnswer"></div>
+          <div id="storyNarrative"></div>
+        </section>
 
-      <div class="interpretation">
-        <p class="eyebrow">TIMING & DEVELOPMENTS</p>
-        <h3>Potential timing windows</h3>
-        <p id="timing"></p>
-        <p class="disclaimer">Tarot timing is symbolic and interpretive, not a guaranteed prediction or scheduled event.</p>
-      </div>
+        <section class="panel">
+          <p class="eyebrow">THE INDIVIDUAL CARDS</p>
+          <h2>Full Card Explanations</h2>
+          <div id="cardInterpretations"></div>
+        </section>
 
-      <div class="actions">
-        <button id="againButton" class="primary">DRAW AGAIN</button>
-        <button id="saveButton" class="secondary">SAVE READING</button>
-        <button id="copyButton" class="secondary">COPY READING</button>
-      </div>
+        <section class="panel">
+          <p class="eyebrow">TIMING & DEVELOPMENTS</p>
+          <h2>When Could This Happen?</h2>
+          <div id="timing"></div>
+        </section>
 
-      <div id="clarifierArea" class="interpretation hidden">
-        <p class="eyebrow">GO DEEPER</p>
-        <h3>Clarify a card</h3>
-        <select id="clarifierSelect"></select>
-        <button id="clarifierButton" class="primary">PULL CLARIFIEeR</button>
-        <div id="clarifierResult"></div>
-      </div>
-    </section>
+        <section class="panel">
+          <p class="eyebrow">GO DEEPER</p>
+          <h2>Clarifying Card</h2>
+          <button class="secondary" id="clarifierButton">Draw Clarifying Card</button>
+          <div id="clarifierContainer"></div>
+        </section>
 
-    <section id="history" class="hidden history-box">
-      <h2>Previous Readings</h2>
-      <div id="historyList"></div>
-      <button id="clearHistory" class="secondary">Clear history</button>
-    </section>
-  </main>
+        <div class="actions">
+          <button class="secondary" id="copyButton">Copy Reading</button>
+          <button class="secondary" id="saveButton">Save Reading</button>
+          <button class="primary" id="newReadingButton">New Reading</button>
+        </div>
+      </section>
 
-  <footer>✧ TRUST YOUR INTUITION ✧</footer>
+      <section class="panel history">
+        <p class="eyebrow">YOUR TAROT JOURNAL</p>
+        <h2>Saved Readings</h2>
+        <div id="historyContainer">No saved readings yet.</div>
+        <button class="secondary" id="clearHistoryButton">Clear History</button>
+      </section>
+    </main>
+
+    <footer>
+      Tarot offers symbolic interpretations and possibilities, not guaranteed predictions or proof of another person's private thoughts.
+    </footer>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>

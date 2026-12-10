@@ -1,326 +1,230 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-  --background: #211a2b;
-  --panel: #30243a;
-  --purple: #493653;
-  --lilac: #d7b9e5;
-  --gold: #d9c18e;
-  --text: #f7eff8;
-  --muted: #bcb0c5;
+  --background: #171321;
+  --panel: #241b32;
+  --panel-light: #30243f;
+  --text: #f3eaf8;
+  --muted: #c2b4d0;
+  --lavender: #d6b8f0;
+  --gold: #e7ca91;
+  --border: rgba(214,184,240,.2);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  background: radial-gradient(ellipse at top, #34233e, var(--background) 650px);
   color: var(--text);
   font-family: 'DM Sans', sans-serif;
-  background:
-    radial-gradient(ellipse at top, #49334f, transparent 65%),
-    var(--background);
-  min-height: 100vh;
+  line-height: 1.8;
 }
 
-header {
-  max-width: 1100px;
+.app {
+  width: min(950px, calc(100% - 30px));
   margin: auto;
-  padding: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ffffff20;
-}
-
-.brand {
-  color: var(--text);
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-button, select, textarea {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-.text-button, .secondary {
-  background: transparent;
-  border: 1px solid #ffffff40;
-  color: var(--text);
-  padding: 11px 17px;
-  border-radius: 30px;
-}
-
-main {
-  max-width: 900px;
-  margin: auto;
-  padding: 20px;
 }
 
 .hero {
   text-align: center;
-  padding: 55px 10px 35px;
+  padding: 65px 0 40px;
 }
 
-.eyebrow {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-h1, h2, h3 {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.2;
 }
 
 h1 {
-  font-size: clamp(48px, 8vw, 75px);
-  margin: 15px 0;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  font-weight: 500;
+  margin: 10px 0;
 }
 
-h1 em {
-  color: var(--lilac);
+h2 {
+  color: var(--gold);
+  font-size: 2.2rem;
+  font-weight: 500;
+  margin: 8px 0 22px;
 }
 
-.hero > p:last-child {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
+h3 {
+  color: var(--lavender);
+  font-size: 1.65rem;
+  margin-bottom: 10px;
 }
 
-.reading-box, .interpretation, .history-box {
-  background: #30243acc;
-  border: 1px solid #ffffff22;
-  border-radius: 20px;
-  padding: 30px;
-  margin-bottom: 24px;
+h4 {
+  color: var(--gold);
+  font-size: 1.3rem;
+  margin: 20px 0 5px;
+}
+
+p { margin-top: 0; }
+
+.eyebrow {
+  color: var(--lavender);
+  letter-spacing: 3px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.panel {
+  background: linear-gradient(145deg, var(--panel-light), var(--panel));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: clamp(20px, 4vw, 34px);
+  margin: 22px 0;
+}
+
+.controls {
+  max-width: 750px;
+  margin: auto;
 }
 
 label {
   display: block;
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: 2px;
-  font-weight: bold;
-  margin: 20px 0 10px;
+  margin: 18px 0 7px;
+  font-weight: 600;
 }
 
-select, textarea {
+textarea, select {
+  display: block;
   width: 100%;
-  background: #211a2b;
-  border: 1px solid #ffffff30;
-  border-radius: 10px;
   padding: 14px;
   color: var(--text);
-  outline: none;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;
 }
 
-textarea {
-  resize: vertical;
-  min-height: 85px;
-}
+textarea { resize: vertical; }
 
-.deck {
-  text-align: center;
-  padding: 35px 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.deck-card {
-  width: 75px;
-  height: 115px;
-  margin: auto;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-  background: linear-gradient(145deg, #64466b, #211a2b);
-  display: grid;
-  place-items: center;
-  font-size: 40px;
-  color: var(--gold);
-  box-shadow: 6px 6px 0 #977a9a;
-  animation: float 3s ease-in-out infinite;
+button {
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 12px 20px;
+  margin: 12px 8px 0 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
 }
 
 .primary {
-  display: block;
-  margin: 15px auto;
+  background: linear-gradient(120deg, var(--gold), var(--lavender));
+  color: #21172b;
   border: 0;
-  border-radius: 30px;
-  padding: 15px 25px;
-  background: linear-gradient(110deg, #d9bddf, #d5b0c7);
-  color: #30243a;
-  font-weight: bold;
-  font-size: 11px;
-  letter-spacing: 2px;
 }
 
-.primary:hover, .secondary:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.1);
+.secondary {
+  background: rgba(255,255,255,.04);
+  color: var(--text);
 }
 
-.section-heading {
+button:hover { opacity: .88; }
+
+.results { margin-top: 45px; }
+.hidden { display: none; }
+
+.reading-heading {
   text-align: center;
-  margin: 55px 0 30px;
+  margin: 45px 0 25px;
 }
 
-.section-heading h2 {
-  font-size: 48px;
-  margin: 10px;
-}
-
-#readingQuestion {
+#questionEcho {
   color: var(--muted);
-  font-size: 13px;
 }
 
-.cards {
+.cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-  gap: 17px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 14px;
+  margin-bottom: 30px;
 }
 
-.tarot-card {
-  background: var(--panel);
-  border: 1px solid #d9c18e77;
-  border-radius: 12px;
-  padding: 10px;
-  animation: appear .5s both;
-}
-
-.card-art {
-  aspect-ratio: 2 / 3;
-  background: radial-gradient(circle, #72577a, #211a2b);
-  border: 1px solid var(--gold);
-  border-radius: 7px;
+.drawn-card {
+  min-height: 190px;
+  padding: 16px;
+  border-radius: 15px;
+  border: 1px solid rgba(231,202,145,.4);
+  background: linear-gradient(155deg, #3b2949, #21182d);
+  text-align: center;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 8px;
-  text-align: center;
+  justify-content: center;
 }
 
-.card-art.reversed .symbol {
-  transform: rotate(180deg);
-}
-
-.card-number {
+.card-symbol {
+  font-size: 2.4rem;
   color: var(--gold);
+}
+
+.card-name {
   font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--text);
 }
 
-.symbol {
-  font-size: 55px;
+.card-position, .orientation {
+  color: var(--lavender);
+  font-size: .75rem;
 }
 
-.card-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 21px;
+#directAnswer {
+  padding: 20px;
+  border-left: 3px solid var(--gold);
+  background: rgba(231,202,145,.07);
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 25px;
 }
 
-.position {
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: 1px;
-  margin-top: 12px;
+.story-section, .card-explanation {
+  padding: 23px 0;
+  border-bottom: 1px solid var(--border);
 }
 
-.tarot-card h3 {
-  font-size: 22px;
-  margin: 8px 0;
+.story-section:last-child, .card-explanation:last-child {
+  border-bottom: 0;
 }
 
-.orientation {
-  color: var(--lilac);
-  font-size: 9px;
+.story-section p, .card-explanation p {
+  color: #e5d9ed;
+}
+
+.card-meta {
+  color: var(--lavender);
   text-transform: uppercase;
   letter-spacing: 1px;
+  font-size: .75rem;
 }
 
-.meaning {
-  color: #c9bdce;
-  font-size: 11px;
-  line-height: 1.7;
+.timing-note {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(214,184,240,.07);
 }
 
-.interpretation {
-  margin-top: 25px;
-  line-height: 1.8;
-  color: #d3c7d8;
-  font-size: 13px;
-}
+.actions { margin: 25px 0; }
 
-.interpretation h3 {
-  color: var(--text);
-  font-size: 29px;
-  margin: 8px 0;
-}
-
-.disclaimer {
-  font-size: 10px;
-  color: #a99caf;
-  border-top: 1px solid #ffffff20;
-  padding-top: 12px;
-}
-
-.actions {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 30px 0;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.history-box h2 {
-  font-size: 34px;
-}
-
-.history-entry {
-  padding: 15px 0;
-  border-bottom: 1px solid #ffffff20;
-  line-height: 1.7;
-  font-size: 12px;
+.history-item {
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
 }
 
 footer {
+  color: var(--muted);
   text-align: center;
-  padding: 45px 10px;
-  color: var(--gold);
-  font-size: 11px;
-  letter-spacing: 3px;
+  padding: 35px 0 55px;
+  font-size: .82rem;
 }
 
-@keyframes float {
-  50% { transform: translateY(-8px) rotate(-3deg); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width: 550px) {
-  main { padding: 14px; }
-  .reading-box, .interpretation, .history-box { padding: 20px; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .symbol { font-size: 42px; }
-  .card-title { font-size: 17px; }
-  header { padding: 18px 12px; }
-  .brand { font-size: 10px; letter-spacing: 1px; }
+@media (max-width: 600px) {
+  .hero { padding-top: 40px; }
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .drawn-card { min-height: 160px; }
+  button { margin-bottom: 6px; }
 }
